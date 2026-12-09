@@ -98,17 +98,14 @@ def save_csv(rows, path):
 
 
 def to_number(text):
+    """'1,5' -> 1.5 · '26' -> 26.0 · '' or 'NA' -> None · 'abc' -> None"""
     if text is None:
-        return None# if text is None → give back None
-    # if text is already a number (int or float) → give back float(text)    hint: isinstance(text, (int, float))
+        return None
     if isinstance(text, (int, float)):
         return float(text)
-    # clean the text in one line: str(...), strip, remove " ", "%" and "zł", change "," into "."
-    text = str(text).strip().replace(" ", "").replace(",", ".").replace("%", "").replace("zł", "")
-    # if the lower-case text is one of "", "na", "nan", "none", "-", "?" → give back None
-    if text.lower() in ("", "na", "n/a", "nan", "none", "null", "-", "?"):
+    text = str(text).strip().replace(" ", "").replace(",", ".")
+    if text.lower() in _MISSING:
         return None
-    # try: give back float(text) · except ValueError: give back None
     try:
         return float(text)
     except ValueError:
@@ -116,15 +113,12 @@ def to_number(text):
 
 
 def to_bool(text):
-    # make value = the text as str, without spaces at the ends, in small letters
+    """'True', 'yes', '1', 't' -> True · 'False', 'no', '0', 'f' -> False · other -> None"""
     value = str(text).strip().lower()
-    # if value is one of "true", "t", "yes", "y", "1" → give back True
     if value in ("true", "t", "yes", "y", "1"):
         return True
-    # if value is one of "false", "f", "no", "n", "0" → give back False
     if value in ("false", "f", "no", "n", "0"):
         return False
-    # otherwise give back None
     return None
 
 

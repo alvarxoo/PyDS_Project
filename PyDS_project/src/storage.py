@@ -48,6 +48,8 @@ def save_table(rows, filename, folder=TABLES_DIR):
 
 def load_table(filename, folder=TABLES_DIR):
     path = Path(folder) / filename
+    if not path.exists() or path.stat().st_size == 0:
+        return []
     with open(path, "r", newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 

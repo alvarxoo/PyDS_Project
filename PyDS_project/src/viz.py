@@ -14,23 +14,24 @@ EXAMPLE (reference project – basketball shots)
 # Your code from Lab 7 goes below.
 import matplotlib.pyplot as plt
 
-
-def bar_chart(labels, values, title, xlabel, ylabel, highlight=0, path=None):
+#we decided to add errors as an argument that shows standard deviation (we are working with the mean)
+def bar_chart(labels, values, title, xlabel, ylabel, highlight=0,errors=None, path=None):
     # colours: "lightgray" for every bar, and the bar number highlight "tab:red"
     colors = ["lightgray"] * len(values)
     colors[highlight] = "tab:red"
     # make the area
     # fig and ax; the bars with the colours (keep them as bars)
-    fig, ax = plt.subplots(figsize=(7, 4))
-    bars = ax.bar(labels, values, color=colors)
+    fig, ax = plt.subplots(figsize=(7, 5))
+    bars = ax.bar(labels, values, color=colors, yerr=errors, capsize=4) #here we add it as an argument
     # title and axis labels – from the PARAMETERS
     ax.set_title(title)
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
+    ax.set_ylim(0, 20)    #we added this condition as our G3 always existis in [0,20]
     # above every bar its value: loop over bars and values (zip), ax.text(middle of the bar, height + 1, number)
     # the values above the bars (like in 3.3)
     for bar, value in zip(bars, values):
-        ax.text(bar.get_x() + bar.get_width() / 2, value + 1, round(value))
+        ax.text(bar.get_x() + bar.get_width() / 2, value + 0.2, f"{value:.2f}",ha="center")
     # if path is not None → save the plot (savefig like in 3.3)
     if path is not None:
         fig.savefig(path, dpi=150, bbox_inches="tight")
